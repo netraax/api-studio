@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>API Studio</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><div class="shell"><aside><a class="brand" href="/"><span>✳</span> API STUDIO</a><p class="side-label">RESSOURCES IA</p><nav id="nav" aria-label="Navigation"></nav><div class="side-bottom"><span class="dot"></span> Local · Windows<br><small>Aucune génération IA</small></div></aside><main><header><div><p class="eyebrow">ESPACE PERSONNEL / RESSOURCES</p><h1 id="title">Mes ressources IA</h1><p id="subtitle">Clés, quotas et modèles, en un seul endroit.</p></div><div class="actions"><button id="refresh" class="button">↻ Actualiser</button><button id="add" class="primary">＋ Ajouter une clé</button></div></header><div id="notice" role="status" hidden></div><div id="content" aria-live="polite"></div></main></div>
+<dialog id="editor"><form id="form"><div class="dialog-head"><div><p class="eyebrow">COFFRE LOCAL</p><h2 id="editor-title">Ajouter une clé</h2></div><button type="button" class="button" id="close" aria-label="Fermer">×</button></div><div class="form-grid">
+<label>Fournisseur<select name="provider" required></select></label><label>Nom de la clé<input name="label" maxlength="100" required placeholder="NVIDIA — personnel"></label>
+<label class="wide">Clé API / token (facultatif)<input type="password" name="secret" autocomplete="off" maxlength="4096" placeholder="Jamais affichée après enregistrement"><small>Chiffrée avec DPAPI Windows. Vide pour conserver une clé existante ou suivre un abonnement manuellement.</small></label>
+<label class="wide">Compte / organisation / projet<input name="account" maxlength="100" placeholder="Même nom pour les clés partageant un quota"><small>Les quotas ne sont jamais additionnés entre clés.</small></label>
+<label>Expiration de la clé<input type="date" name="expiry"></label><label>Expiration des crédits<input type="date" name="credit_expiry"></label>
+<label class="wide">Modèle ou périmètre du quota manuel<input name="quota_model" maxlength="150" placeholder="Ex. GPT-OSS 120B / organisation"></label>
+<label>Limite requêtes / jour<input type="number" min="0" max="1000000000000" name="daily_limit"></label><label>Requêtes utilisées / jour<input type="number" min="0" max="1000000000000" name="daily_used"></label>
+<label>Limite requêtes / mois<input type="number" min="0" max="1000000000000" name="monthly_limit"></label><label>Requêtes utilisées / mois<input type="number" min="0" max="1000000000000" name="monthly_used"></label>
+<label class="wide">Notes (sans secret)<textarea name="notes" maxlength="1500" rows="3" placeholder="Conditions gratuites, heure de reset, lien…"></textarea></label>
+<label class="check wide"><input type="checkbox" name="enabled" checked> Activer les vérifications de cette fiche</label>
+</div><div class="dialog-actions"><button type="button" class="button" id="cancel">Annuler</button><button class="primary" type="submit">Enregistrer</button></div></form></dialog>
+</body></html>
